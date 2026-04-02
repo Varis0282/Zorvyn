@@ -1,0 +1,487 @@
+{
+  "info": {
+    "_postman_id": "75be9d73-1e84-46a8-8e92-85dacf25af9f",
+    "name": "Zorvyn",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33945918"
+  },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "User Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"admin@test.com\",\n    \"password\":\"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/user/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "minAmount",
+                  "value": "200",
+                  "disabled": true
+                },
+                {
+                  "key": "startDate",
+                  "value": "2025-12-24",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"user2@test.com\",\n    \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/user/register",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users(ADMIN)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/user?pageSize=5&page=1",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user"
+              ],
+              "query": [
+                {
+                  "key": "pageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/user/profile",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID(ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/user/69ce52df1633026e6eee226a",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "69ce52df1633026e6eee226a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"_id\":\"69ce52df1633026e6eee226a\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/user/profile",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\":\"Admin User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/user/profile",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Finances",
+      "item": [
+        {
+          "name": "Create finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\": 200,\n    \"type\": \"expense\",\n    \"category\": \"entertainment\",\n    \"notes\": \"Groceries\",\n    \"date\": \"2026-04-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/finance/create",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Finances",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/finance?type=expense&maxAmount=300&endDate=2026-01-24&pageSize=10",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "expense"
+                },
+                {
+                  "key": "minAmount",
+                  "value": "200",
+                  "disabled": true
+                },
+                {
+                  "key": "maxAmount",
+                  "value": "300"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2025-12-24",
+                  "disabled": true
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-01-24"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Finance Summary",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/finance/summary",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Finance By ID(ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/finance/69cd8481c1bd8468e58a6a6e",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "69cd8481c1bd8468e58a6a6e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Finance By ID(ADMIN)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/finance/69cd8481c1bd8468e58a6ac1",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "69cd8481c1bd8468e58a6ac1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore Deleted Finance By ID(ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/finance/69cd8481c1bd8468e58a6ac1/recover",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "69cd8481c1bd8468e58a6ac1",
+                "recover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Finance by ID (ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"amount\":500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:5001/api/finance/69cd8481c1bd8468e58a6a6e",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "finance",
+                "69cd8481c1bd8468e58a6a6e"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
