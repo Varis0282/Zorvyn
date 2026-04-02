@@ -23,6 +23,10 @@ const UserSchema = new Schema({
         type: String,
         enum: ['active', 'inactive'],
         default: 'active'
+    },
+    deletedAt: {
+        type: Date,
+        default: null
     }
 }, { timeStamps: true });
 

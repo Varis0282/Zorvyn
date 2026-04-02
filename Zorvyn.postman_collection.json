@@ -19,7 +19,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\":\"admin@test.com\",\n    \"password\":\"password123\"\n}",
+              "raw": "{\n    \"email\":\"admin@test.com\",\n    \"password\":\"<password>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -60,7 +60,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"user2@test.com\",\n    \"password\": \"password123\"\n}",
+              "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"user2@test.com\",\n    \"password\": \"<password>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -92,7 +92,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -127,7 +127,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -153,7 +153,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -179,7 +179,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -214,7 +214,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -241,6 +241,33 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Restore Deleted User By ID(ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:5001/api/user/69ce52df1633026e6eee226a/recover",
+              "host": [
+                "localhost"
+              ],
+              "port": "5001",
+              "path": [
+                "api",
+                "user",
+                "69ce52df1633026e6eee226a",
+                "recover"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -254,7 +281,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -292,7 +319,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -348,7 +375,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -374,7 +401,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -400,7 +427,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -426,7 +453,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],
@@ -453,7 +480,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWNlNGViMWQzNWVkNzJiY2FhMTMxOTciLCJpYXQiOjE3NzUxMjgzNjIsImV4cCI6MTc3NTEzMTk2Mn0.sOA1fsBumci14NeQ-S5tXGDftUneXFrpMWVoqtGUh_0",
+                "value": "Bearer <token>",
                 "type": "text"
               }
             ],

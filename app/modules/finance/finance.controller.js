@@ -2,6 +2,7 @@ const FinanceModel = require('./finance.model');
 const Paginate = require('../../utils/table');
 
 const finance = {
+    // /api/finance/create
     createFinance: async (req, res) => {
         try {
             const { amount, type, category, date, notes } = req.body;
@@ -12,6 +13,7 @@ const finance = {
             res.status(500).json({ message: 'Error creating finance record', error });
         }
     },
+    // /api/finance
     getFinances: async (req, res) => {
         try {
             const query = { deletedAt: null };
@@ -40,14 +42,13 @@ const finance = {
                     pagination.page = parseInt(filters.page);
                 }
             }
-            console.log(query)
             const finances = await Paginate(FinanceModel, query, pagination);
             res.status(200).json({ data: finances, message: 'Finance records fetched successfully' });
         } catch (error) {
-            console.log(error);
             res.status(500).json({ message: 'Error fetching finance records', error });
         }
     },
+    // /api/finance/:id
     getFinanceById: async (req, res) => {
         try {
             const finance = await FinanceModel.findOne({ _id: req.params.id, deletedAt: null });
@@ -59,6 +60,7 @@ const finance = {
             res.status(500).json({ message: 'Error fetching finance record', error });
         }
     },
+    // /api/finance/:id
     updateFinance: async (req, res) => {
         try {
             const { amount, type, category, date, notes } = req.body;
@@ -75,6 +77,7 @@ const finance = {
             res.status(500).json({ message: 'Error updating finance record', error });
         }
     },
+    // /api/finance/:id (Soft Delete)
     deleteFinance: async (req, res) => {
         try {
             const deletedFinance = await FinanceModel.findOneAndUpdate(
@@ -90,6 +93,7 @@ const finance = {
             res.status(500).json({ message: 'Error deleting finance record', error });
         }
     },
+    // /api/finance/:id/recover
     recoverDeletedFinance: async (req, res) => {
         try {
             const recoveredFinance = await FinanceModel.findOneAndUpdate(
@@ -105,6 +109,7 @@ const finance = {
             res.status(500).json({ message: 'Error recovering finance record', error });
         }
     },
+    // /api/finance/summary
     getSummary: async (req, res) => {
         try {
             // Get Summary
@@ -275,7 +280,6 @@ const finance = {
             delete result._id;
             res.status(200).json({ data: result, message: 'Finance summary fetched successfully' });
         } catch (error) {
-            console.log(error);
             res.status(500).json({ message: 'Error fetching finance summary', error });
         }
     }

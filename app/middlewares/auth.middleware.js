@@ -18,7 +18,7 @@ const authMiddleware = async (req, res, next) => {
         req.user = user;
         next();
     } catch (err) {
-        return res.status(500).json({ message: 'Internal Server Error' });
+        return res.status(401).json({ message: 'Authorization failed' });
     }
 }
 

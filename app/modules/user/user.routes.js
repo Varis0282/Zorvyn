@@ -26,4 +26,7 @@ router.put('/profile', authMiddleware, roleMiddleware(['admin', 'analyst', 'view
 // Delete user (soft delete)
 router.delete('/profile', authMiddleware, roleMiddleware(['admin']), validateMiddleware(['_id']), UserController.deleteUser);
 
+// Recover deleted user
+router.post('/:id/recover', authMiddleware, roleMiddleware(['admin']), UserController.recoverDeletedUser);
+
 module.exports = router;

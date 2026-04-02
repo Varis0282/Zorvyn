@@ -68,8 +68,6 @@ const user = {
             user.password = undefined; // Hide password in response
             return res.status(200).json({ data: user, message: 'Profile updated successfully' });
         } catch (err) {
-            console.log(err)
-
             return res.status(500).json({ message: 'Internal Server Error' });
         }
     },
@@ -77,7 +75,7 @@ const user = {
     getUserById: async (req, res) => {
         try {
             const userId = req.params.id;
-            const user = await UserModel.findById(userId);
+            const user = await UserModel.findOne({ _id: userId, deletedAt: null });
             if (!user) return res.status(404).json({ message: 'User not found' });
             user.password = undefined; // Hide password in response
             return res.status(200).json({ data: user, message: 'User fetched successfully' });
@@ -91,7 +89,7 @@ const user = {
             if (req.user.role !== 'admin') {
                 return res.status(403).json({ message: 'Access denied' });
             }
-            const query = {};
+            const query = { deletedAt: null };
             const pagination = {};
             if (req.query) {
                 const filters = req.query;
@@ -117,18 +115,41 @@ const user = {
             return res.status(500).json({ message: 'Internal Server Error' });
         }
     },
-    // /api/users/:id (DELETE)
+    // /api/users/:id (DELETE) - Soft Delete
     deleteUser: async (req, res) => {
         try {
             const userRole = req.user.role;
             if (userRole !== 'admin') {
                 return res.status(403).json({ message: 'Access denied' });
             }
-            const userId = req.body;
-            console.log(userId)
-            const user = await UserModel.findByIdAndDelete(userId);
-            if (!user) return res.status(404).json({ message: 'User not found' });
+            const userId = req.body._id;
+            const deletedUser = await UserModel.findOneAndUpdate(
+                { _id: userId, deletedAt: null },
+                { deletedAt: new Date() },
+                { returnDocument: 'after' }
+            );
+            if (!deletedUser) return res.status(404).json({ message: 'User not found' });
             return res.status(200).json({ message: 'User deleted successfully' });
+        } catch (err) {
+            return res.status(500).json({ message: 'Internal Server Error' });
+        }
+    },
+    // /api/users/:id/recover - Recover Deleted User
+    recoverDeletedUser: async (req, res) => {
+        try {
+            const userRole = req.user.role;
+            if (userRole !== 'admin') {
+                return res.status(403).json({ message: 'Access denied' });
+            }
+            const userId = req.params.id;
+            const recoveredUser = await UserModel.findOneAndUpdate(
+                { _id: userId, deletedAt: { $ne: null } },
+                { deletedAt: null },
+                { returnDocument: 'after' }
+            );
+            if (!recoveredUser) return res.status(404).json({ message: 'Deleted user not found' });
+            recoveredUser.password = undefined; // Hide password in response
+            return res.status(200).json({ data: recoveredUser, message: 'User recovered successfully' });
         } catch (err) {
             return res.status(500).json({ message: 'Internal Server Error' });
         }
